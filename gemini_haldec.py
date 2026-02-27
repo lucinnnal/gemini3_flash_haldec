@@ -54,11 +54,13 @@ def process_batch(batch_videos, client, args, user_config, video_to_prompts, exi
 
         for video in uploaded_files:
             original_path = video['original_name']
-            prompts = video_to_prompts.get(original_path, [])
+            task_data = video_to_prompts.get(original_path, [])
             
-            print(f"Processing tasks for '{original_path}' ({len(prompts)} prompts)")
+            print(f"Processing tasks for '{original_path}' ({len(task_data)} prompts)")
 
-            for prompt in prompts:
+            for task in task_data:
+                prompt = task['prompt']
+                captioner = task['captioner']
                 try:
                     generate_config = types.GenerateContentConfig(
                         temperature=user_config.get("temperature"),
@@ -91,19 +93,21 @@ def process_batch(batch_videos, client, args, user_config, video_to_prompts, exi
                     result = {
                         "model_name": args.model,
                         "video_id": original_path,
+                        "captioner": captioner,
                         "prompt": prompt,
                         "response": response.text
                     }
 
                     f_out.write(json.dumps(result, ensure_ascii=False) + "\n")
                     f_out.flush()
-                    print(f"Task completed for one prompt of '{original_path}'.")
+                    print(f"Task completed for one prompt of '{original_path}' (Captioner: {captioner}).")
 
                 except Exception as e:
                     print(f"Error during processing '{original_path}': {e}")
                     result = {
                         "model_name": args.model,
                         "video_id": original_path,
+                        "captioner": captioner,
                         "prompt": prompt,
                         "response": f"Error: {e}"
                     }
@@ -152,7 +156,10 @@ def main():
     
     for item in input_data:
         v_url = item['video_url']
-        video_to_prompts[v_url].append(item['prompt'])
+        video_to_prompts[v_url].append({
+            'prompt': item['prompt'],
+            'captioner': item.get('captioner', 'unknown')
+        })
         if v_url not in seen_videos:
             video_paths.append(v_url)
             seen_videos.add(v_url)
@@ -183,7 +190,6 @@ def main():
             file_size = os.path.getsize(path)
         except OSError:
             # If path doesn't exist locally, we can't get size. 
-            # In this environment, we might assume it exists or just use a default size.
             print(f"Warning: Could not get size for {path}. Assuming 100MB.")
             file_size = 100 * 1024 * 1024
         
