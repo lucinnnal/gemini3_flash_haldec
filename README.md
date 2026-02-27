@@ -1,6 +1,6 @@
-# Gemini Video Captioning Tool
+# Gemini Video Hallucination Detection Tool
 
-A simple tool to generate video captions using the Google Gemini API. (Video only setting)
+A simple tool to perform video hallucination detection using the Google Gemini API. (Video only setting)
 
 ## 1. Setup
 
@@ -9,40 +9,33 @@ A simple tool to generate video captions using the Google Gemini API. (Video onl
 
 2.  **Install Dependencies:**
     ```bash
-    conda create -n gemini_captioning
-    conda activate gemini_captioning
+    conda create -n gemini_haldec
+    conda activate gemini_haldec
     pip install -r requirements.txt
     ```
 
-3.  **Remove Audio & Prepare Video List:**
-    - Place your original videos in the `sample_video/` folder or another directory.
-    - Remove audio track in original video files
-    ```bash
-    bash remove_mp4_audio.sh <original video folder> <audio removed video folder>
-    ```
-    - Edit `video_list.txt` to include the full path for each video file, with one path per line.
-    ```bash
-    find ./audio_removed -type f > video_list.txt
-    ```
+3.  **Prepare Input Data:**
+    - Place your input JSON file (e.g., `L1_500_labeling_with_prompt.json`) in the `prompts_data/` folder.
+    - Ensure the JSON contains `video_url` and `prompt` fields.
 
 4.  **Set API Key:**
-    - Open the `run_gemini_captioning.sh` script.
+    - Open the `run_gemini_haldec.sh` script.
     - Replace the placeholder API key with your own key inside the script:
       ```bash
       API_KEY="YOUR_API_KEY_HERE"
       ```
 
-## 2. Run Captioning
+## 2. Run Hallucination Detection
 
-Execute the script to start generating captions:
+Execute the script to start the task:
 ```bash
-bash run_gemini_captioning.sh
+bash run_gemini_haldec.sh
 ```
-The results will be saved to `caption_output.jsonl`.
+The results will be saved to `haldec_output.jsonl`.
 
 ## Configuration Files
 -   `configs/config.json`: Contains generation configuration settings (e.g., `temperature`, `top_k`, `seed`) for the Gemini model.
--   `configs/prompts.json`: Defines a list of prompts used when generating video captions.
+-   `prompts_data/`: Contains JSON files with video paths and hallucination detection prompts.
 
 ## References
 - file api: https://ai.google.dev/gemini-api/docs/files?hl=ko 
@@ -50,4 +43,4 @@ The results will be saved to `caption_output.jsonl`.
 - Basic Spec: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini/3-flash?hl=ko
 - Developer guide: https://ai.google.dev/gemini-api/docs/gemini-3?hl=ko
 - https://docs.cloud.google.com/vertex-ai/generative-ai/docs/start/get-started-with-gemini-3?hl=ko
-- Parameters: https://ai.google.dev/gemini-api/docs/prompting-strategies?hl=ko#model-parameters  
+- Parameters: https://ai.google.dev/gemini-api/docs/prompting-strategies?hl=ko#model-parameters

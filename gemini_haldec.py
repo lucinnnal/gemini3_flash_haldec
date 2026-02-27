@@ -126,7 +126,7 @@ def process_batch(batch_videos, client, args, user_config, video_to_prompts, exi
 def main():
     parser = argparse.ArgumentParser(description="A script to perform video hallucination detection using the Gemini API.")
     parser.add_argument("--api-key", required=True, help="Google AI API key")
-    parser.add_argument("--input-json", default="L1_500_labeling_with_prompt.json", help="JSON file containing video paths and prompts")
+    parser.add_argument("--input-json", default="./prompts_data/L1_500_labeling_with_prompt.json", help="JSON file containing video paths and prompts")
     parser.add_argument("--config-file", default="config.json", help="JSON file containing the Generation Config")
     parser.add_argument("--output-jsonl", default="haldec_output.jsonl", help="JSONL file name to save the results")
     parser.add_argument("--failed-output", default="failed_videos.txt", help="Text file to save paths of failed videos")
