@@ -1,0 +1,12 @@
+.DS_Store
+utils
+
+# Videos
+sample_video/*.mp4
+!sample_video/.gitkeep
+audio_removed/*.mp4
+!audio_removed/.gitkeep
+
+# files
+gemini_captioning_batch_api.py
+gemini_captioning_single.py

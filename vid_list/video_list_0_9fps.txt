@@ -1,0 +1,16 @@
+/home/dataset/video_eval/L1_no_audio/long/v=9yNocfYM0ec.mp4 v
+/home/dataset/video_eval/L1_no_audio/long/v=s8ctjBfWHBk.mp4 v
+/home/dataset/video_eval/L1_no_audio/long/v=29zmVnaptew.mp4 v
+/home/dataset/video_eval/L3_no_audio/long/v=QGTsLtO4G-8&t.mp4 v
+/home/dataset/video_eval/L1_no_audio/long/v=y8ThLwcMqxo.mp4 v
+/home/dataset/video_eval/L1_no_audio/long/v=JRGgzad72Tw.mp4 v
+/home/dataset/video_eval/L1_no_audio/long/v=7Xen7yykE_Y.mp4 v
+/home/dataset/video_eval/L1_no_audio/long/v=Fm3_uwOPWu0.mp4 v
+/home/dataset/video_eval/L1_no_audio/long/v=x0EATtcH_Ow.mp4 v
+/home/dataset/video_eval/L1_no_audio/long/v=AO0g1xefwzA.mp4 v
+/home/dataset/video_eval/L1_no_audio/long/v=jRmiWtgfU7k.mp4 v
+/home/dataset/video_eval/L1_no_audio/long/v=AN5JXEouY2g.mp4 v
+/home/dataset/video_eval/L1_no_audio/long/v=KpbJ1qv4mrA.mp4 v
+/home/dataset/video_eval/L1_no_audio/long/v=xyCQFLOSWGc.mp4 v
+/home/dataset/video_eval/L1_no_audio/long/v=CmWXhc6QuYU.mp4 v
+/home/dataset/video_eval/L1_no_audio/long/v=uhvGM0wLFBw.mp4 v

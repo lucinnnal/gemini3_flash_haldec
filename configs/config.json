@@ -1,0 +1,7 @@
+{
+    "temperature": 1.0,
+    "seed": 5,
+    "max_output_tokens": 4096,
+    "media_resolution": "MEDIA_RESOLUTION_LOW",
+    "thinking_level": "medium"
+}
